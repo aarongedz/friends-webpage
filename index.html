@@ -563,6 +563,7 @@
     let isPlaying = true;
     let slideInterval = null;
     let galleryBuilt = false;
+    let pausedByTabSwitch = false;
 
     const slideImg = document.getElementById("slideImg");
     const photoWrapper = document.getElementById("photoWrapper");
@@ -769,7 +770,7 @@
 
     balladAudio.addEventListener("canplay", () => {
       audioStatus.style.display = "none";
-      if (isPlaying && balladAudio.paused) {
+      if (isPlaying && balladAudio.paused && !document.hidden) {
         playBalladNow();
       }
     });
@@ -782,6 +783,7 @@
 
     musicBtn.addEventListener("click", () => {
       if (balladAudio.paused) {
+        pausedByTabSwitch = false;
         balladAudio.play().then(() => {
           audioStatus.style.display = "none";
           musicBtn.textContent = "🔇 Pause Ballad";
@@ -791,6 +793,7 @@
           );
         });
       } else {
+        pausedByTabSwitch = false;
         balladAudio.pause();
         musicBtn.textContent = "🎸 Play Ballad Over Slideshow";
       }
@@ -805,10 +808,23 @@
       musicBtn.textContent = "🎸 Play Ballad Over Slideshow";
     });
 
+    // Pause ballad when leaving the tab/window, and resume automatically when returning
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (!balladAudio.paused) {
+          pausedByTabSwitch = true;
+          balladAudio.pause();
+        }
+      } else if (pausedByTabSwitch) {
+        pausedByTabSwitch = false;
+        playBalladNow();
+      }
+    });
+
     // Immediate first-gesture fallback if initial autoplay is blocked by browser policy
     ["pointerdown", "touchstart", "keydown"].forEach((evtName) => {
       window.addEventListener(evtName, function handleGesture() {
-        if (balladAudio.paused) {
+        if (balladAudio.paused && !document.hidden) {
           playBalladNow();
         }
         window.removeEventListener(evtName, handleGesture, { capture: true });
