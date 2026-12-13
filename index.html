@@ -38,10 +38,10 @@
       max-width: 920px;
       margin: 24px auto;
       padding: 24px;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       border: 5px ridge #facc15;
       border-radius: 16px;
-      box-shadow: 0 0 35px rgba(250, 204, 21, 0.45);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
     }
 
     h1.site-title {
@@ -77,7 +77,7 @@
       font-size: 1.05rem;
       font-weight: bold;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
 
     .tab-btn:hover {
@@ -88,7 +88,6 @@
       background: linear-gradient(180deg, #facc15, #eab308);
       color: #0f172a;
       border-style: inset;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.6);
     }
 
     .tab-panel {
@@ -105,7 +104,7 @@
       background: #000000;
       border: 8px solid #334155;
       border-radius: 12px;
-      box-shadow: inset 0 0 25px rgba(0,0,0,0.9), 0 8px 24px rgba(0,0,0,0.7);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
       overflow: hidden;
       margin: 0 auto;
       max-width: 780px;
@@ -123,7 +122,7 @@
       perspective: 1000px;
     }
 
-    /* Frameless Photo Wrapper (No White Polaroid Background!) */
+    /* Frameless Photo Wrapper */
     .photo-wrapper {
       position: relative;
       display: flex;
@@ -132,6 +131,11 @@
       max-width: 88%;
       max-height: 76%;
       margin-bottom: 58px;
+      transform: translateZ(0);
+    }
+
+    .photo-wrapper.animating {
+      will-change: transform, opacity;
     }
 
     .photo-wrapper img {
@@ -141,67 +145,66 @@
       object-fit: contain;
       border-radius: 10px;
       border: 3px solid #facc15;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8);
     }
 
-    /* Silly Late-2000s Slideshow Transitions */
+    /* Fast, GPU-friendly Silly Slideshow Transitions (transform + opacity) */
     @keyframes spinIn {
-      0% { opacity: 0; transform: scale(0.1) rotate(-540deg); }
-      80% { opacity: 1; transform: scale(1.06) rotate(8deg); }
+      0% { opacity: 0; transform: scale(0.2) rotate(-360deg); }
+      80% { opacity: 1; transform: scale(1.04) rotate(6deg); }
       100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
 
     @keyframes bounceDrop {
-      0% { opacity: 0; transform: translateY(-320px) scaleY(1.25); }
-      55% { opacity: 1; transform: translateY(18px) scaleY(0.88); }
-      75% { transform: translateY(-12px) scaleY(1.05); }
+      0% { opacity: 0; transform: translateY(-240px) scaleY(1.18); }
+      55% { opacity: 1; transform: translateY(14px) scaleY(0.9); }
+      75% { transform: translateY(-8px) scaleY(1.04); }
       100% { opacity: 1; transform: translateY(0) scaleY(1); }
     }
 
     @keyframes flip3D {
-      0% { opacity: 0; transform: rotateY(-180deg) scale(0.5); }
+      0% { opacity: 0; transform: rotateY(-180deg) scale(0.6); }
       100% { opacity: 1; transform: rotateY(0deg) scale(1); }
     }
 
     @keyframes zoomTwist {
-      0% { opacity: 0; transform: scale(2.4) rotate(25deg); filter: blur(6px); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+      0% { opacity: 0; transform: scale(1.85) rotate(18deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
 
     @keyframes slideElastic {
-      0% { opacity: 0; transform: translateX(420px) skewX(-20deg); }
-      70% { opacity: 1; transform: translateX(-18px) skewX(6deg); }
+      0% { opacity: 0; transform: translateX(320px) skewX(-14deg); }
+      70% { opacity: 1; transform: translateX(-12px) skewX(4deg); }
       100% { opacity: 1; transform: translateX(0) skewX(0deg); }
     }
 
     @keyframes curtainSplit {
-      0% { opacity: 0; clip-path: inset(0 50% 0 50%); transform: scale(1.1); }
-      100% { opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1); }
+      0% { opacity: 0; transform: scaleX(0.15) scaleY(0.95); }
+      100% { opacity: 1; transform: scaleX(1) scaleY(1); }
     }
 
     @keyframes jellyWobble {
-      0% { opacity: 0; transform: scale(0.4); }
-      35% { opacity: 1; transform: scale(1.15, 0.85) rotate(-4deg); }
-      55% { transform: scale(0.9, 1.1) rotate(3deg); }
-      75% { transform: scale(1.04, 0.96) rotate(-2deg); }
+      0% { opacity: 0; transform: scale(0.5); }
+      35% { opacity: 1; transform: scale(1.12, 0.88) rotate(-3deg); }
+      55% { transform: scale(0.92, 1.08) rotate(2deg); }
+      75% { transform: scale(1.03, 0.97) rotate(-1deg); }
       100% { opacity: 1; transform: scale(1, 1) rotate(0deg); }
     }
 
     @keyframes starburstIris {
-      0% { opacity: 0; clip-path: circle(0% at 50% 50%); transform: rotate(-15deg); }
-      100% { opacity: 1; clip-path: circle(100% at 50% 50%); transform: rotate(0deg); }
+      0% { opacity: 0; transform: scale(0.1) rotate(-25deg); }
+      75% { opacity: 1; transform: scale(1.05) rotate(3deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
 
-    .trans-spin { animation: spinIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .trans-bounce { animation: bounceDrop 0.85s ease-out forwards; }
-    .trans-flip { animation: flip3D 0.8s ease-out forwards; }
-    .trans-zoom-twist { animation: zoomTwist 0.75s ease-out forwards; }
-    .trans-slide-elastic { animation: slideElastic 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .trans-curtain { animation: curtainSplit 0.8s ease-out forwards; }
-    .trans-wobble { animation: jellyWobble 0.9s ease-out forwards; }
-    .trans-starburst { animation: starburstIris 0.85s ease-out forwards; }
-
-
+    .trans-spin { animation: spinIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .trans-bounce { animation: bounceDrop 0.65s ease-out forwards; }
+    .trans-flip { animation: flip3D 0.65s ease-out forwards; }
+    .trans-zoom-twist { animation: zoomTwist 0.6s ease-out forwards; }
+    .trans-slide-elastic { animation: slideElastic 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .trans-curtain { animation: curtainSplit 0.6s ease-out forwards; }
+    .trans-wobble { animation: jellyWobble 0.7s ease-out forwards; }
+    .trans-starburst { animation: starburstIris 0.65s ease-out forwards; }
 
     /* Fallback helper if assets haven't been dropped into assets/ yet */
     .missing-asset-notice {
@@ -231,7 +234,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: 94%;
-      background: rgba(0, 0, 0, 0.84);
+      background: rgba(0, 0, 0, 0.85);
       border: 2px solid #facc15;
       border-radius: 10px;
       padding: 9px 16px;
@@ -280,16 +283,10 @@
       font-size: 0.92rem;
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-      transition: transform 0.1s ease, background 0.15s ease;
     }
 
     button.ctrl-btn:hover {
       background: linear-gradient(180deg, #fef08a, #facc15);
-      transform: translateY(-1px);
-    }
-
-    button.ctrl-btn:active {
-      transform: translateY(1px);
     }
 
     button.music-btn {
@@ -330,7 +327,7 @@
       font-weight: bold;
     }
 
-    /* Thumbnail Strip */
+    /* Thumbnail Strip (horizontal scroll only, no vertical page focus shift) */
     .thumb-strip {
       display: flex;
       gap: 8px;
@@ -349,7 +346,6 @@
       overflow: hidden;
       cursor: pointer;
       opacity: 0.65;
-      transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
       background: #0f172a;
       display: flex;
       align-items: center;
@@ -361,7 +357,6 @@
     .thumb.active {
       opacity: 1;
       border-color: #facc15;
-      transform: scale(1.08);
     }
 
     .thumb img {
@@ -391,11 +386,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
     .gallery-card:hover {
-      transform: translateY(-3px);
       border-color: #facc15;
     }
 
@@ -432,7 +425,6 @@
       padding: 6px 12px;
       border-radius: 6px;
       border: 1px solid #86efac;
-      transition: background 0.15s ease;
     }
 
     .download-link:hover {
@@ -485,7 +477,7 @@
         <div class="stage" id="stage">
 
           <div class="photo-wrapper trans-spin" id="photoWrapper">
-            <img id="slideImg" src="assets/01001013.jpg" alt="Christmas Beef Night Memory" />
+            <img id="slideImg" src="assets/01001013.jpg" decoding="async" fetchpriority="high" alt="Christmas Beef Night Memory" />
           </div>
 
           <div class="missing-asset-notice" id="missingNotice">
@@ -501,10 +493,10 @@
 
         <div class="controls">
           <div class="btn-group">
-            <button id="prevBtn" class="ctrl-btn">⏮ Prev</button>
-            <button id="playPauseBtn" class="ctrl-btn">⏸ Pause</button>
-            <button id="nextBtn" class="ctrl-btn">Next ⏭</button>
-            <button id="musicBtn" class="ctrl-btn music-btn">🎸 Play Ballad Over Slideshow</button>
+            <button id="prevBtn" type="button" class="ctrl-btn">⏮ Prev</button>
+            <button id="playPauseBtn" type="button" class="ctrl-btn">⏸ Pause</button>
+            <button id="nextBtn" type="button" class="ctrl-btn">Next ⏭</button>
+            <button id="musicBtn" type="button" class="ctrl-btn music-btn">🎸 Play Ballad Over Slideshow</button>
           </div>
           <div class="slide-counter" id="slideCounter">Slide 1 of 30</div>
         </div>
@@ -512,12 +504,7 @@
 
       <div class="audio-bar">
         <span class="audio-label">🎵 "Happy Beef Night" Theme Song:</span>
-        <audio id="balladAudio" autoplay controls loop preload="auto">
-          <source src="assets/happy-beef-night.mp3" type="audio/mpeg" />
-          <source src="assets/happy-beef-night.wav" type="audio/wav" />
-          <source src="assets/happy-beef-night.ogg" type="audio/ogg" />
-          <source src="assets/happy-beef-night.m4a" type="audio/mp4" />
-        </audio>
+        <audio id="balladAudio" src="assets/happy-beef-night.mp3" autoplay controls loop preload="auto"></audio>
         <div id="audioStatus" style="width:100%; font-size:0.8rem; color:#fbbf24; text-align:left; display:none;"></div>
       </div>
 
@@ -575,6 +562,7 @@
     let currentIndex = 0;
     let isPlaying = true;
     let slideInterval = null;
+    let galleryBuilt = false;
 
     const slideImg = document.getElementById("slideImg");
     const photoWrapper = document.getElementById("photoWrapper");
@@ -588,26 +576,77 @@
     const galleryGrid = document.getElementById("galleryGrid");
     const balladAudio = document.getElementById("balladAudio");
     const musicBtn = document.getElementById("musicBtn");
+    const audioStatus = document.getElementById("audioStatus");
 
-    // Tab Switching
+    function buildGalleryOnce() {
+      if (galleryBuilt) return;
+      galleryBuilt = true;
+
+      const frag = document.createDocumentFragment();
+      slides.forEach((slide, idx) => {
+        const card = document.createElement("div");
+        card.className = "gallery-card";
+
+        const gImg = document.createElement("img");
+        gImg.src = slide.src;
+        gImg.alt = slide.title;
+        gImg.loading = "lazy";
+        gImg.decoding = "async";
+        gImg.title = "Click to open in Slideshow";
+        gImg.addEventListener("click", () => {
+          document.querySelector('[data-tab="slideshowTab"]').click();
+          goToSlide(idx);
+          restartAutoplay();
+        });
+
+        const gTitle = document.createElement("div");
+        gTitle.className = "gallery-title";
+        gTitle.textContent = `#${idx + 1} — ${slide.title}`;
+
+        const gFile = document.createElement("div");
+        gFile.className = "gallery-filename";
+        gFile.textContent = slide.filename;
+
+        const dlLink = document.createElement("a");
+        dlLink.className = "download-link";
+        dlLink.href = slide.src;
+        dlLink.download = slide.filename;
+        dlLink.textContent = "⬇️ Save Photo";
+
+        card.appendChild(gImg);
+        card.appendChild(gTitle);
+        card.appendChild(gFile);
+        card.appendChild(dlLink);
+        frag.appendChild(card);
+      });
+      galleryGrid.appendChild(frag);
+    }
+
+    // Tab Switching (builds gallery on demand so initial page load stays fast)
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
         btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
+        const targetId = btn.dataset.tab;
+        if (targetId === "galleryTab") {
+          buildGalleryOnce();
+        }
+        document.getElementById(targetId).classList.add("active");
       });
     });
 
-    // Build Thumbnails & All-Photos Gallery
+    // Build Thumbnails
+    const thumbFrag = document.createDocumentFragment();
     slides.forEach((slide, idx) => {
-      // Thumbnail
       const thumb = document.createElement("div");
       thumb.className = "thumb" + (idx === 0 ? " active" : "");
       thumb.title = `${slide.title} (${slide.filename})`;
       const img = document.createElement("img");
       img.src = slide.src;
       img.alt = slide.filename;
+      img.loading = "lazy";
+      img.decoding = "async";
       img.onerror = () => {
         thumb.innerHTML = "#" + (idx + 1);
       };
@@ -616,49 +655,26 @@
         goToSlide(idx);
         restartAutoplay();
       });
-      thumbStrip.appendChild(thumb);
+      thumbFrag.appendChild(thumb);
+    });
+    thumbStrip.appendChild(thumbFrag);
 
-      // Gallery Card
-      const card = document.createElement("div");
-      card.className = "gallery-card";
-
-      const gImg = document.createElement("img");
-      gImg.src = slide.src;
-      gImg.alt = slide.title;
-      gImg.loading = "lazy";
-      gImg.title = "Click to open in Slideshow";
-      gImg.addEventListener("click", () => {
-        document.querySelector('[data-tab="slideshowTab"]').click();
-        goToSlide(idx);
-        restartAutoplay();
-      });
-
-      const gTitle = document.createElement("div");
-      gTitle.className = "gallery-title";
-      gTitle.textContent = `#${idx + 1} — ${slide.title}`;
-
-      const gFile = document.createElement("div");
-      gFile.className = "gallery-filename";
-      gFile.textContent = slide.filename;
-
-      const dlLink = document.createElement("a");
-      dlLink.className = "download-link";
-      dlLink.href = slide.src;
-      dlLink.download = slide.filename;
-      dlLink.textContent = "⬇️ Save Photo";
-
-      card.appendChild(gImg);
-      card.appendChild(gTitle);
-      card.appendChild(gFile);
-      card.appendChild(dlLink);
-      galleryGrid.appendChild(card);
+    photoWrapper.addEventListener("animationend", () => {
+      photoWrapper.classList.remove("animating");
     });
 
     function applySillyTransition(transitionClass) {
-      photoWrapper.className = "photo-wrapper";
-      // Force browser reflow so CSS keyframe animation restarts cleanly on every slide
+      photoWrapper.className = "photo-wrapper animating";
       void photoWrapper.offsetWidth;
       photoWrapper.classList.add(transitionClass);
+    }
+
+    function centerThumbnailHorizontally(index) {
+      const activeThumb = thumbStrip.children[index];
+      if (!activeThumb) return;
+      const targetLeft =
+        activeThumb.offsetLeft - thumbStrip.clientWidth / 2 + activeThumb.clientWidth / 2;
+      thumbStrip.scrollLeft = Math.max(0, targetLeft);
     }
 
     function renderSlide(index) {
@@ -679,14 +695,11 @@
       captionSub.textContent = slide.caption;
       slideCounter.textContent = `Slide ${index + 1} of ${slides.length}`;
 
-      document.querySelectorAll(".thumb").forEach((el, i) => {
-        el.classList.toggle("active", i === index);
-      });
-
-      const activeThumb = thumbStrip.children[index];
-      if (activeThumb) {
-        activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      const thumbs = thumbStrip.children;
+      for (let i = 0; i < thumbs.length; i++) {
+        thumbs[i].classList.toggle("active", i === index);
       }
+      centerThumbnailHorizontally(index);
     }
 
     function goToSlide(index) {
@@ -694,18 +707,22 @@
       renderSlide(currentIndex);
     }
 
-    function tryStartBallad() {
+    // Immediate playback attempt without re-calling .load() every tick
+    function playBalladNow() {
       if (!balladAudio.paused) {
         musicBtn.textContent = "🔇 Pause Ballad";
         return Promise.resolve();
       }
-      balladAudio.load();
-      return balladAudio.play().then(() => {
-        audioStatus.style.display = "none";
-        musicBtn.textContent = "🔇 Pause Ballad";
-      }).catch(() => {
-        // Browser autoplay policy blocked unmuted autoplay before first user gesture
-      });
+      const p = balladAudio.play();
+      if (p && typeof p.then === "function") {
+        return p.then(() => {
+          audioStatus.style.display = "none";
+          musicBtn.textContent = "🔇 Pause Ballad";
+        }).catch(() => {
+          // Will trigger on first user gesture if browser blocks initial unmuted autoplay
+        });
+      }
+      return Promise.resolve();
     }
 
     function startAutoplay() {
@@ -713,21 +730,15 @@
       slideInterval = setInterval(() => {
         goToSlide(currentIndex + 1);
       }, 5000);
-      tryStartBallad();
     }
 
-    // If the browser blocks autoplay on initial page load, start the ballad on the very first click/key/touch
-    ["pointerdown", "keydown"].forEach((evtName) => {
-      window.addEventListener(evtName, function onFirstGesture() {
-        if (balladAudio.paused) {
-          tryStartBallad();
-        }
-        window.removeEventListener(evtName, onFirstGesture);
-      }, { once: true });
-    });
-
     function restartAutoplay() {
-      if (isPlaying) startAutoplay();
+      if (isPlaying) {
+        if (slideInterval) clearInterval(slideInterval);
+        slideInterval = setInterval(() => {
+          goToSlide(currentIndex + 1);
+        }, 5000);
+      }
     }
 
     document.getElementById("prevBtn").addEventListener("click", () => {
@@ -751,8 +762,6 @@
       }
     });
 
-    const audioStatus = document.getElementById("audioStatus");
-
     function showAudioError(msg) {
       audioStatus.style.display = "block";
       audioStatus.textContent = msg;
@@ -760,32 +769,25 @@
 
     balladAudio.addEventListener("canplay", () => {
       audioStatus.style.display = "none";
+      if (isPlaying && balladAudio.paused) {
+        playBalladNow();
+      }
     });
 
     balladAudio.addEventListener("error", () => {
-      const protocolHint = window.location.protocol === "file:"
-        ? " Also, if you are opening via file://, try serving the folder over HTTP (e.g., VS Code Live Server, `python3 -m http.server`, or GitHub Pages)."
-        : "";
       showAudioError(
-        "Couldn't decode audio from assets/happy-beef-night.* (check that the file extension matches its real format, e.g., .wav vs .mp3, and wasn't corrupted)." + protocolHint
+        "Couldn't load or play assets/happy-beef-night.mp3. Check that the file exists in assets/ and uses a valid audio format."
       );
     });
 
-    // Sync Audio Button with <audio> element so the song plays right over the slideshow
     musicBtn.addEventListener("click", () => {
       if (balladAudio.paused) {
-        balladAudio.load();
         balladAudio.play().then(() => {
           audioStatus.style.display = "none";
           musicBtn.textContent = "🔇 Pause Ballad";
-          if (!isPlaying) {
-            isPlaying = true;
-            playPauseBtn.textContent = "⏸ Pause";
-            startAutoplay();
-          }
         }).catch((err) => {
           showAudioError(
-            "Playback blocked or file not ready (" + (err && err.message ? err.message : "check assets/happy-beef-night.*") + "). Try clicking the built-in audio bar play button directly."
+            "Playback blocked (" + (err && err.message ? err.message : "check assets/happy-beef-night.mp3") + "). Try clicking play on the audio bar."
           );
         });
       } else {
@@ -803,9 +805,20 @@
       musicBtn.textContent = "🎸 Play Ballad Over Slideshow";
     });
 
-    // Initialize
+    // Immediate first-gesture fallback if initial autoplay is blocked by browser policy
+    ["pointerdown", "touchstart", "keydown"].forEach((evtName) => {
+      window.addEventListener(evtName, function handleGesture() {
+        if (balladAudio.paused) {
+          playBalladNow();
+        }
+        window.removeEventListener(evtName, handleGesture, { capture: true });
+      }, { once: true, capture: true });
+    });
+
+    // Initialize immediately
     renderSlide(0);
     startAutoplay();
+    playBalladNow();
   </script>
 </body>
 </html>
